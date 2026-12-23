@@ -1,36 +1,20 @@
-// Fix kuromoji XHR in Firefox extension context
-// kuromoji uses XHR to load dict files, Firefox generates moz-extension:/
-// with a single slash instead of moz-extension:// — this corrects it
-XMLHttpRequest.prototype.open = (function (originalOpen) {
-    return function (method, url, ...rest) {
-        if (typeof url === "string") {
-            url = url.replace(/^moz-extension:\/(?!\/)/, "moz-extension://");
-        }
-        return originalOpen.call(this, method, url, ...rest);
-    };
-})(XMLHttpRequest.prototype.open);
-
 const KANJI_RE = /\p{Script=Han}/u;
 
 class FuriganaAnnotator {
     tokenizer = null;
 
     async init() {
-        return new Promise((resolve, reject) => {
-            kuromoji.builder({ dicPath: browser.runtime.getURL("dict/") })
-                .build((err, tokenizer) => {
-                    if (err) return reject(err);
-                    this.tokenizer = tokenizer;
-                    console.log("[furigana] ready");
-                    resolve();
-                });
+        this.tokenizer = await kuromojin.getTokenizer({
+            dicPath: browser.runtime.getURL("dict/kuromojin.dict"),
+            noCacheTokenize: true
         });
+        console.log("[furigana] ready");
     }
 
     annotate(text) {
         if (!this.tokenizer) return null;
         const result = this.tokenizer
-            .tokenize(text)
+            .tokenizeForSentence(text)
             .map(token => this.toRuby(token))
             .join("");
         return result === text ? null : result;
