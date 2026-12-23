@@ -12,7 +12,7 @@ A browser extension that annotates kanji with readings on demand. Right-click on
 ## Features
 
 - On-demand annotation of Japanese webpages or selected text
-- Correct morphological parsing using [kuromoji](https://www.npmjs.com/package/kuromoji)
+- Correct morphological parsing using [kuromojin](https://www.npmjs.com/package/kuromojin)
 - Proper okurigana handling — 食べる → 食(た)べる
 - Selectable and copyable annotated text
 - No server, no tracking, no analytics
@@ -42,6 +42,14 @@ To apply changes during development:
 1. After editing any file, navigate to `about:debugging`
 2. Click **This Firefox** → **Reload** on the extension
 
+To update or rebuild the bundled [kuromojin](https://www.npmjs.com/package/kuromojin) library and its dictionary:
+
+```bash
+pnpm add kuromojin@3.1.0
+pnpm dlx esbuild@0.28.2 kuromojin --bundle --global-name=kuromojin --outfile=lib/kuromojin.js
+cp node_modules/kuromojin/dict/kuromojin.dict dict/
+```
+
 Validate the extension against Firefox's add-on policies using [web-ext](https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/):
 
 ```bash
@@ -51,7 +59,7 @@ web-ext lint
 Build a `.zip` in `dist/` ready for submission to Firefox Add-ons:
 
 ```
-web-ext build --source-dir . --artifacts-dir ./dist --ignore-files "dist/**" ".git/**" ".github/**"
+web-ext build --source-dir . --artifacts-dir ./dist --ignore-files "dist/**" ".git/**" ".github/**" "package.json" "pnpm-lock.yaml"
 ```
 
 ## License
