@@ -6,7 +6,7 @@ class FuriganaInjector {
             "ruby", "rt", "rp", "noscript", "head", "title",
             "option", "svg"
         ]);
-        this.hasKanji = /[\u4e00-\u9fff]/;
+        this.hasKanji = /\p{Script=Han}/u;
     }
 
     async annotate() {

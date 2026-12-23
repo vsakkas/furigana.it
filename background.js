@@ -10,7 +10,7 @@ XMLHttpRequest.prototype.open = (function (originalOpen) {
     };
 })(XMLHttpRequest.prototype.open);
 
-const KANJI_RE = /[\u4e00-\u9fff]/;
+const KANJI_RE = /\p{Script=Han}/u;
 
 class FuriganaAnnotator {
     tokenizer = null;
