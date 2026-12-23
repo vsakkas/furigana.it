@@ -69,7 +69,7 @@ class FuriganaAnnotator {
         const match = new RegExp(pattern).exec(reading);
         if (!match) {
             // Fallback — wrap entire surface
-            return `<ruby>${surface}<rt>${reading}</rt></ruby>`;
+            return `<ruby class="furigana-it">${surface}<rt>${reading}</rt></ruby>`;
         }
 
         let result = "";
@@ -79,7 +79,7 @@ class FuriganaAnnotator {
         for (const char of surface) {
             if (KANJI_RE.test(char)) {
                 if (!inKanji) {
-                    result += `<ruby>${char}`;
+                    result += `<ruby class="furigana-it">${char}`;
                     inKanji = true;
                 } else {
                     result += char;
