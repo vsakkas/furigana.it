@@ -28,7 +28,7 @@ class FuriganaAnnotator {
     }
 
     annotate(text) {
-        if (!this.tokenizer) return text;
+        if (!this.tokenizer) return null;
         const result = this.tokenizer
             .tokenize(text)
             .map(token => this.toRuby(token))
@@ -37,7 +37,7 @@ class FuriganaAnnotator {
     }
 
     toRuby(token) {
-        const surface = token.surface_form;
+        const surface = this.escapeHtml(token.surface_form);
         const reading = token.reading;
 
         if (!reading || reading === surface) return surface;
@@ -98,6 +98,10 @@ class FuriganaAnnotator {
         }
 
         return result;
+    }
+
+    escapeHtml(text) {
+        return text.replace(/[&<>]/g, char => `&#${char.charCodeAt(0)};`);
     }
 
     toHiragana(text) {
