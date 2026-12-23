@@ -2,8 +2,9 @@ class FuriganaInjector {
     constructor() {
         this.busy = false;
         this.skipTags = new Set([
-            "SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA",
-            "RUBY", "RT", "RP", "NOSCRIPT", "HEAD", "TITLE"
+            "script", "style", "code", "pre", "textarea",
+            "ruby", "rt", "rp", "noscript", "head", "title",
+            "option", "svg"
         ]);
         this.hasKanji = /[\u4e00-\u9fff]/;
     }
@@ -81,8 +82,15 @@ class FuriganaInjector {
         }
     }
 
+    isSkipped(element) {
+        return this.skipTags.has(element.localName) || element.isContentEditable;
+    }
+
     collectTextNodes(root, range = null) {
         const treeRoot = root.nodeType === Node.TEXT_NODE ? root.parentNode : root;
+        for (let element = treeRoot; element; element = element.parentElement) {
+            if (this.isSkipped(element)) return [];
+        }
 
         const nodes = [];
         const walker = document.createTreeWalker(
@@ -91,7 +99,7 @@ class FuriganaInjector {
             {
                 acceptNode: (node) => {
                     if (node.nodeType === Node.ELEMENT_NODE) {
-                        if (this.skipTags.has(node.tagName)) return NodeFilter.FILTER_REJECT;
+                        if (this.isSkipped(node)) return NodeFilter.FILTER_REJECT;
                         return NodeFilter.FILTER_SKIP;
                     }
                     if (!this.hasKanji.test(node.textContent)) return NodeFilter.FILTER_REJECT;
