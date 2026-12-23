@@ -2,8 +2,8 @@
 
 <img src="icons/icon.svg" align="left" width="128" height="128" style="margin-right: 12px" />
 
-[![GPLv3 License](https://img.shields.io/badge/License-GPLv3-edece7)](LICENSE)
-[![Firefox Add-on](https://img.shields.io/badge/Firefox-Add--ons-edece7?logo=firefox-browser&logoColor=ffffff)](https://addons.mozilla.org/en-US/firefox/addon/furigana-it/)
+[![GPLv3 License](https://img.shields.io/badge/License-GPLv3-f9f7f3)](LICENSE)
+[![Firefox Add-on](https://img.shields.io/badge/Firefox-Add--ons-f9f7f3?logo=firefox-browser&logoColor=ffffff)](https://addons.mozilla.org/en-US/firefox/addon/furigana-it/)
 
 Add furigana to any Japanese webpage.
 
